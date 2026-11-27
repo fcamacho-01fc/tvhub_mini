@@ -14,11 +14,20 @@ npm run demo:js -- --broken
 
 La primera ejecución muestra «Noticias 24 está inactivo». Con `--broken`, JavaScript recibe la cadena `"false"` y muestra «Noticias 24 está activo».
 
-## TS-01 · Estado final
+## Comandos de comprobación
 
 ```sh
 npx tsc --strict --noEmit --target ES2022 --module NodeNext src/channel-demo.ts
 npx tsx src/channel-demo.ts
 ```
 
-Cambia `false` por `"false"` en la llamada a `describeChannel` para obtener un diagnóstico de `tsc`. Restaura el booleano y vuelve a ejecutar ambos comandos.
+## TS-02 · Estado final
+
+El ejemplo ahora usa la interfaz `Channel`. Verifica los tipos con el comando de `tsc` de arriba y prueba las dos ramas de la guarda:
+
+```sh
+npx tsx src/channel-demo.ts sports
+npx tsx src/channel-demo.ts music
+```
+
+Cambia `category: "news"` por `category: "music"` en el objeto `channel`. Ejecuta `tsc` para ver el diagnóstico y restaura `"news"`.

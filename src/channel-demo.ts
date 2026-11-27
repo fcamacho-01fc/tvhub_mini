@@ -1,5 +1,22 @@
-function describeChannel(name: string, isActive: boolean): string {
-  return isActive ? `${name} está activo` : `${name} está inactivo`;
+import { isChannelCategory, type Channel } from "./types/channel.js";
+
+function describeChannel(channel: Channel): string {
+  const state = channel.isActive ? "activo" : "inactivo";
+  return `${channel.name} (${channel.category}) está ${state}`;
 }
 
-console.log(describeChannel("Noticias 24", false));
+const channel: Channel = {
+  id: "news-24",
+  name: "Noticias 24",
+  category: "news",
+  isActive: false,
+};
+
+console.log(describeChannel(channel));
+
+const candidate: unknown = process.argv[2];
+if (isChannelCategory(candidate)) {
+  console.log(`Categoría válida: ${candidate.toUpperCase()}`);
+} else {
+  console.log("Categoría no reconocida");
+}
