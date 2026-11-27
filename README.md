@@ -1,24 +1,68 @@
 # TV Hub Mini
 
-Laboratorio universitario de Tecnologías de Desarrollo en el Servidor.
+API educativa de canales de televisión para la materia Tecnologías de Desarrollo en el Servidor. El proyecto usa Node.js, Express y TypeScript estricto. Los canales se guardan en un arreglo que vuelve a su estado inicial cada vez que se reinicia el proceso.
 
-## TS-05 · API de lectura
+## Instalación y ejecución
 
-Con Node.js 24 LTS, ejecuta:
+Usa Node.js 24 LTS con npm y Git.
 
 ```sh
 npm ci
+npm run dev
+```
+
+La API escucha en `http://127.0.0.1:3000`. Puedes configurar el puerto con la variable de entorno `PORT`. En PowerShell, por ejemplo, ejecuta `$env:PORT = '3001'` antes de iniciar el servidor.
+
+Para verificar y ejecutar la versión compilada, detén el servidor de desarrollo y ejecuta:
+
+```sh
 npm run typecheck
 npm run build
 npm start
 ```
 
-Desde Postman, envía solicitudes GET a estas direcciones:
-
-| URL | Resultado |
+| Comando | Resultado |
 |---|---|
-| `http://127.0.0.1:3000/api/channels` | `200` con tres canales |
-| `http://127.0.0.1:3000/api/channels/news-24` | `200` con Noticias 24 |
-| `http://127.0.0.1:3000/api/channels/inexistente` | `404` en JSON |
+| `npm run dev` | Ejecuta TypeScript con recarga mediante `tsx watch`. |
+| `npm run typecheck` | Ejecuta `tsc --noEmit` para verificar tipos. |
+| `npm run build` | Compila `src/` a `dist/` con `tsc`. |
+| `npm start` | Ejecuta `dist/server.js` con Node. |
+| `npm run demo:js` | Ejecuta el ejemplo de comparación en JavaScript. |
 
-En `src/controllers/channels.controller.ts`, comenta el `return;` del bloque que responde con el canal encontrado. Inicia el servidor con `npm run dev` y solicita `news-24`. El cliente recibe el `200` y la terminal muestra `ERR_HTTP_HEADERS_SENT` porque el controlador intenta enviar un `404` después. Restaura el `return;` y repite la petición.
+## API
+
+| Método y ruta | Respuesta |
+|---|---|
+| `GET /api/channels` | `200` con un arreglo de canales. IDs iniciales: `news-24`, `sports-live` y `cine-plus`. |
+| `GET /api/channels/:id` | `200` con el canal o `404` con un objeto `{ "error": "Canal no encontrado" }`. |
+| `POST /api/channels` | `201` con el canal y su UUID. Los datos inválidos o el JSON malformado devuelven `400` con un campo `error`. |
+
+Envía el cuerpo del POST con `Content-Type: application/json`:
+
+```json
+{
+  "name": "Cultura Mini",
+  "category": "entertainment",
+  "isActive": false
+}
+```
+
+`name` debe contener texto después de quitar los espacios de los extremos. Los valores de `category` son `news`, `sports` y `entertainment`. `isActive` acepta los booleanos `true` y `false`. El servidor genera `id` al crear el canal.
+
+## Postman
+
+1. Inicia la API e importa la [colección TV Hub Mini](postman/tv-hub-mini.postman_collection.json).
+2. Ejecuta las solicitudes en el orden de la colección. Si cambiaste el puerto, actualiza `baseUrl` en las variables de la colección.
+3. El POST válido guarda el ID para el GET siguiente. La última solicitud comprueba que el listado creció en un solo canal. Puedes volver a ejecutar la colección o reiniciar la API para recuperar los datos iniciales.
+
+Para correr la misma colección desde la terminal con el servidor activo:
+
+```sh
+npx --yes --package newman@6.2.3 -- newman run postman/tv-hub-mini.postman_collection.json
+```
+
+## Código y grabación
+
+`src/types/` define el modelo, `src/data/` contiene los registros de ejemplo y `src/services/` opera sobre el arreglo. Las rutas llaman a los controladores para responder y validar las solicitudes. `src/app.ts` exporta la app y `src/server.ts` abre el puerto. Puedes importar la app cuando agregues Jest, usar el servidor HTTP que devuelve `app.listen()` para integrar Socket.IO y ejecutar `npm ci`, `npm run typecheck` y `npm run build` en CI/CD.
+
+La [guía de los seis microvideos](docs/checkpoints.md) contiene los tags de inicio y cierre, la matriz de grabación y los pasos para provocar y corregir cada error. El [ejemplo de JavaScript](examples/javascript/channels.js) se conserva en el proyecto final. Su equivalente TypeScript está en el tag `ts-01-end`.
