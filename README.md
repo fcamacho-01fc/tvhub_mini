@@ -2,32 +2,15 @@
 
 Laboratorio universitario de Tecnologías de Desarrollo en el Servidor.
 
-## TS-01 · Estado inicial
+## TS-03 · Configuración y compilación
 
-Con Node.js 24 LTS, ejecuta:
+Con Node.js 24 LTS, instala las dependencias y ejecuta el ejemplo compilado:
 
 ```sh
 npm ci
-npm run demo:js
-npm run demo:js -- --broken
+npm run typecheck
+npm run build
+npm start -- sports
 ```
 
-La primera ejecución muestra «Noticias 24 está inactivo». Con `--broken`, JavaScript recibe la cadena `"false"` y muestra «Noticias 24 está activo».
-
-## Comandos de comprobación
-
-```sh
-npx tsc --strict --noEmit --target ES2022 --module NodeNext src/channel-demo.ts
-npx tsx src/channel-demo.ts
-```
-
-## TS-02 · Estado final
-
-El ejemplo ahora usa la interfaz `Channel`. Verifica los tipos con el comando de `tsc` de arriba y prueba las dos ramas de la guarda:
-
-```sh
-npx tsx src/channel-demo.ts sports
-npx tsx src/channel-demo.ts music
-```
-
-Cambia `category: "news"` por `category: "music"` en el objeto `channel`. Ejecuta `tsc` para ver el diagnóstico y restaura `"news"`.
+`npm run dev` ejecuta el ejemplo con recarga. Para provocar un error de resolución con `NodeNext`, cambia `"./types/channel.js"` por `"./types/channel"` en `src/channel-demo.ts`, comprueba el diagnóstico con `npm run typecheck` y restaura el import.

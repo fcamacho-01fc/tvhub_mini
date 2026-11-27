@@ -7,7 +7,11 @@
     "node": "24.x"
   },
   "scripts": {
-    "demo:js": "node examples/javascript/channels.js"
+    "demo:js": "node examples/javascript/channels.js",
+    "dev": "tsx watch src/channel-demo.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "start": "node dist/channel-demo.js"
   },
   "dependencies": {
     "express": "5.3.0"
