@@ -1,4 +1,5 @@
 import type { Request, Response } from "express";
+import { channelEvents } from "../events/channel-events.js";
 import { createChannel, findChannelById, listChannels } from "../services/channels.service.js";
 import { isChannelCategory, type CreateChannelInput } from "../types/channel.js";
 
@@ -48,7 +49,7 @@ export function postChannel(req: Request, res: Response): void {
     return;
   }
 
-  // TODO WS-03-02: Publica el alta después de guardar el canal y conserva la respuesta 201.
-  // El POST provisional registra el canal sin notificar a otros clientes.
-  res.status(201).json(createChannel(input));
+  const channel = createChannel(input);
+  channelEvents.emit("created", channel);
+  res.status(201).json(channel);
 }

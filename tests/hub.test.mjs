@@ -5,7 +5,7 @@ import { createInterface } from "node:readline";
 import { setTimeout as delay } from "node:timers/promises";
 import test from "node:test";
 
-const stage = Number(process.env.TV_HUB_WS_STAGE ?? 2);
+const stage = Number(process.env.TV_HUB_WS_STAGE ?? 3);
 const validChannel = { name: "  Cultura de prueba  ", category: "entertainment", isActive: false };
 const invalidError = { error: "Envía un nombre, una categoría válida y un isActive booleano" };
 
