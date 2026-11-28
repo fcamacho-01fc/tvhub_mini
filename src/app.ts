@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import express, { type ErrorRequestHandler } from "express";
 import { channelsRouter } from "./routes/channels.routes.js";
 
@@ -15,3 +16,4 @@ const handleJsonError: ErrorRequestHandler = (error: unknown, _req, res, next) =
 app.use(express.json());
 app.use("/api/channels", channelsRouter);
 app.use(handleJsonError);
+app.use(express.static(fileURLToPath(new URL("../public/", import.meta.url))));

@@ -2,6 +2,9 @@ import { app } from "./app.js";
 
 const port = Number(process.env.PORT ?? 3000);
 
-app.listen(port, "127.0.0.1", () => {
-  console.log(`TV Hub Mini en http://127.0.0.1:${port}`);
+const server = app.listen(port, "127.0.0.1", () => {
+  const address = server.address();
+  if (address && typeof address === "object") {
+    console.log(`TV Hub Mini en http://127.0.0.1:${address.port}`);
+  }
 });

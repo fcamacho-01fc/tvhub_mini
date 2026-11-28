@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TV Hub Mini</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>TV Hub Mini</h1>
+      <p id="connection" class="connection" role="status">Consultando conexión…</p>
+    </header>
+    <div class="dashboard">
+      <section class="panel" aria-labelledby="catalog-title">
+        <h2 id="catalog-title">Canales</h2>
+        <div class="notices">
+          <label for="filter">Notificaciones por categoría</label>
+          <select id="filter">
+            <option value="all">Todas</option>
+            <option value="news">Noticias</option>
+            <option value="sports">Deportes</option>
+            <option value="entertainment">Entretenimiento</option>
+          </select>
+          <p id="notices" role="status">Sin canales nuevos recibidos</p>
+          <p id="subscription-error" role="alert" hidden></p>
+        </div>
+        <p id="catalog-status" role="status">Cargando canales…</p>
+        <button id="retry" class="secondary" type="button" hidden>Reintentar consulta</button>
+        <ul id="channels" class="channels"></ul>
+      </section>
+      <section class="panel" aria-labelledby="form-title">
+        <h2 id="form-title">Registrar canal</h2>
+        <form id="channel-form">
+          <label for="name">Nombre</label>
+          <input id="name" name="name" required>
+          <label for="category">Categoría</label>
+          <select id="category" name="category">
+            <option value="news">Noticias</option>
+            <option value="sports">Deportes</option>
+            <option value="entertainment">Entretenimiento</option>
+          </select>
+          <label class="checkbox"><input id="active" name="active" type="checkbox" checked> Canal activo</label>
+          <button type="submit">Registrar canal</button>
+          <p id="form-status" role="status"></p>
+          <p id="form-error" role="alert" hidden></p>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
