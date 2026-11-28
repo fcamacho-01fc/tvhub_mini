@@ -1,3 +1,7 @@
-// TODO WS-02-01: Declara el contrato tipado para anunciar un canal recién creado.
-export interface ServerToClientEvents {}
+import type { Channel } from "./channel.js";
+
+export interface ServerToClientEvents {
+  "channel:created": (channel: Channel) => void;
+}
+
 export interface ClientToServerEvents {}
