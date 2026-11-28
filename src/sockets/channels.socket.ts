@@ -18,6 +18,7 @@ export function registerChannelSockets(io: Server<ClientToServerEvents, ServerTo
     socket.on("category:subscribe", (category, reply) => {
       const acknowledge = typeof reply === "function" ? reply : undefined;
       if (category !== "all" && !isChannelCategory(category)) {
+        // TODO WS-05-02: Devuelve una confirmación que explique por qué se rechazó la categoría.
         acknowledge?.({ ok: false });
         return;
       }
@@ -28,9 +29,12 @@ export function registerChannelSockets(io: Server<ClientToServerEvents, ServerTo
         socket.join(nextRoom);
         room = nextRoom;
       }
+      // TODO WS-05-03: Confirma la categoría aplicada y comprueba que un cliente pueda
+      // volver a suscribirse y recuperar por HTTP los canales creados durante la desconexión.
       acknowledge?.({ ok: true });
     });
 
+    // TODO WS-05-01: Registra el motivo de desconexión junto con el identificador.
     socket.on("disconnect", () => {
       console.log(`Socket.IO desconectado: ${socket.id}`);
     });
