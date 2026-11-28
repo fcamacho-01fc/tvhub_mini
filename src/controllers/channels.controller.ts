@@ -48,5 +48,7 @@ export function postChannel(req: Request, res: Response): void {
     return;
   }
 
+  // TODO WS-03-02: Publica el alta después de guardar el canal y conserva la respuesta 201.
+  // El POST provisional registra el canal sin notificar a otros clientes.
   res.status(201).json(createChannel(input));
 }
