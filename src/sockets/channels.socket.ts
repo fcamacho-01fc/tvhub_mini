@@ -1,17 +1,35 @@
 import type { Server } from "socket.io";
 import { channelEvents } from "../events/channel-events.js";
 import type { ClientToServerEvents, ServerToClientEvents } from "../types/socket-events.js";
+import { isChannelCategory } from "../types/channel.js";
+
+const allCategoriesRoom = "category:all";
 
 export function registerChannelSockets(io: Server<ClientToServerEvents, ServerToClientEvents>): void {
-  // TODO WS-04-03: Envía el alta a las suscripciones globales y a las de su categoría sin duplicarla.
-  channelEvents.on("created", (channel) => io.emit("channel:created", channel));
+  channelEvents.on("created", (channel) => {
+    io.to(allCategoriesRoom).to(`category:${channel.category}`).emit("channel:created", channel);
+  });
 
   io.on("connection", (socket) => {
     console.log(`Socket.IO conectado: ${socket.id}`);
+    let room = allCategoriesRoom;
+    socket.join(room);
 
-    // TODO WS-04-01: Recibe la suscripción y valida el valor externo antes de usarlo.
-    // TODO WS-04-02: Asigna una suscripción inicial y permite cambiarla o volver a recibir todas.
-    // En este punto todos los clientes reciben las altas globales.
+    socket.on("category:subscribe", (category, reply) => {
+      const acknowledge = typeof reply === "function" ? reply : undefined;
+      if (category !== "all" && !isChannelCategory(category)) {
+        acknowledge?.({ ok: false });
+        return;
+      }
+
+      const nextRoom = `category:${category}`;
+      if (nextRoom !== room) {
+        socket.leave(room);
+        socket.join(nextRoom);
+        room = nextRoom;
+      }
+      acknowledge?.({ ok: true });
+    });
 
     socket.on("disconnect", () => {
       console.log(`Socket.IO desconectado: ${socket.id}`);
