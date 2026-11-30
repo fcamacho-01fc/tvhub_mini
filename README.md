@@ -27,7 +27,7 @@ npm start
 | `npm run typecheck` | Ejecuta `tsc --noEmit` para verificar tipos. |
 | `npm run build` | Compila `src/` a `dist/` con `tsc`. |
 | `npm start` | Ejecuta `dist/server.js` con Node. |
-| `npm run demo:js` | Ejecuta el ejemplo de comparación en JavaScript. |
+| `npm run demo:js` | Ejecuta el ejemplo local de comparación en JavaScript. |
 
 ## API
 
@@ -51,7 +51,9 @@ Envía el cuerpo del POST con `Content-Type: application/json`:
 
 ## Postman
 
-1. Inicia la API e importa la [colección TV Hub Mini](postman/tv-hub-mini.postman_collection.json).
+Si tienes la colección local `postman/tv-hub-mini.postman_collection.json`, puedes probar la API con Postman.
+
+1. Inicia la API e importa la colección TV Hub Mini.
 2. Ejecuta las solicitudes en el orden de la colección. Si cambiaste el puerto, actualiza `baseUrl` en las variables de la colección.
 3. El POST válido guarda el ID para el GET siguiente. La última solicitud comprueba que el listado creció en un solo canal. Puedes volver a ejecutar la colección o reiniciar la API para recuperar los datos iniciales.
 
@@ -65,4 +67,4 @@ npx --yes --package newman@6.2.3 -- newman run postman/tv-hub-mini.postman_colle
 
 `src/types/` define el modelo, `src/data/` contiene los registros de ejemplo y `src/services/` opera sobre el arreglo. Las rutas llaman a los controladores para responder y validar las solicitudes. `src/app.ts` exporta la app y `src/server.ts` abre el puerto. Puedes importar la app cuando agregues Jest, usar el servidor HTTP que devuelve `app.listen()` para integrar Socket.IO y ejecutar `npm ci`, `npm run typecheck` y `npm run build` en CI/CD.
 
-La [guía de los seis microvideos](docs/checkpoints.md) contiene los tags de inicio y cierre, la matriz de grabación y los pasos para provocar y corregir cada error. El [ejemplo de JavaScript](examples/javascript/channels.js) se conserva en el proyecto final. Su equivalente TypeScript está en el tag `ts-01-end`.
+En la rama de WS-05, `docs/`, `examples/`, `postman/` y `tests/` se conservan como materiales locales. Si tienes esos archivos, consulta `docs/checkpoints.md` para la guía de grabación o ejecuta `npm test` para correr la suite local. El equivalente TypeScript de `examples/javascript/channels.js` está en el tag `ts-01-end`.
