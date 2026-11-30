@@ -5,7 +5,7 @@ import { createInterface } from "node:readline";
 import { setTimeout as delay } from "node:timers/promises";
 import test from "node:test";
 
-const stage = Number(process.env.TV_HUB_WS_STAGE ?? 4);
+const stage = Number(process.env.TV_HUB_WS_STAGE ?? 5);
 const validChannel = { name: "  Cultura de prueba  ", category: "entertainment", isActive: false };
 const invalidError = { error: "Envía un nombre, una categoría válida y un isActive booleano" };
 
@@ -131,6 +131,10 @@ function subscribe(client, category) {
   return client.timeout(2000).emitWithAck("category:subscribe", category);
 }
 
+async function assertSubscription(client, category) {
+  assert.deepEqual(await subscribe(client, category), stage >= 5 ? { ok: true, category } : { ok: true });
+}
+
 async function expectChannel(client) {
   const [channel] = await once(client, "channel:created", { signal: AbortSignal.timeout(3000) });
   return channel;
@@ -170,8 +174,8 @@ test("Rooms filtran, cambian, cancelan y emiten una vez por socket", { skip: sta
   const global = await makeClient(t, url);
   const news = await makeClient(t, url);
   const sports = await makeClient(t, url);
-  assert.deepEqual(await subscribe(news.client, "news"), { ok: true });
-  assert.deepEqual(await subscribe(sports.client, "sports"), { ok: true });
+  await assertSubscription(news.client, "news");
+  await assertSubscription(sports.client, "sports");
   for (const invalid of ["music", "category:sports", { category: "sports" }, null]) {
     const result = await subscribe(news.client, invalid);
     assert.deepEqual(result, stage >= 5
@@ -181,11 +185,11 @@ test("Rooms filtran, cambian, cancelan y emiten una vez por socket", { skip: sta
 
   const sportsPost = await post(url, { ...validChannel, category: "sports" });
   assert.equal(sportsPost.status, 201);
-  assert.deepEqual(await subscribe(news.client, "news"), { ok: true });
-  assert.deepEqual(await subscribe(sports.client, "news"), { ok: true });
+  await assertSubscription(news.client, "news");
+  await assertSubscription(sports.client, "news");
   const newsPost = await post(url, { ...validChannel, category: "news" });
   assert.equal(newsPost.status, 201);
-  assert.deepEqual(await subscribe(news.client, "all"), { ok: true });
+  await assertSubscription(news.client, "all");
   const entertainmentPost = await post(url, validChannel);
   assert.equal(entertainmentPost.status, 201);
   await Promise.all([
@@ -202,7 +206,7 @@ test("Rooms filtran, cambian, cancelan y emiten una vez por socket", { skip: sta
 test("La reconexión restaura la suscripción y recupera altas por GET", { skip: stage < 5 }, async (t) => {
   const { url } = await startHub(t);
   const { client, received } = await makeClient(t, url);
-  assert.deepEqual(await subscribe(client, "sports"), { ok: true });
+  await assertSubscription(client, "sports");
   const oldId = client.id;
   client.disconnect();
 
@@ -210,7 +214,7 @@ test("La reconexión restaura la suscripción y recupera altas por GET", { skip:
   assert.equal(missed.status, 201);
   await connect(client);
   assert.notEqual(client.id, oldId);
-  assert.deepEqual(await subscribe(client, "sports"), { ok: true });
+  await assertSubscription(client, "sports");
   const snapshot = await request(url);
   assert.equal(snapshot.status, 200);
   assert.ok(snapshot.body.some(({ id }) => id === missed.body.id));
