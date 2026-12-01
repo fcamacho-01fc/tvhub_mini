@@ -2,11 +2,12 @@ name: TV Hub CI/CD
 
 on:
   push:
-    branches: [recording/ws-05-todos]
+    branches: [main, recording/ws-05-todos]
 
 jobs:
   ci:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -22,8 +23,11 @@ jobs:
       - name: Test
         run: npm test
 
+      - name: Build
+        run: npm run build
+
       - name: Package
-        run: zip -r tv-hub.zip dist public package.json package-lock.json
+        run: zip -r tv-hub.zip dist package.json package-lock.json
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
@@ -34,6 +38,7 @@ jobs:
   deploy:
     needs: ci
     runs-on: ubuntu-latest
+
     steps:
       - name: Download Artifact
         uses: actions/download-artifact@v4
