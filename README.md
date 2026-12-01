@@ -26,6 +26,7 @@ npm start
 | `npm run dev` | Ejecuta TypeScript con recarga mediante `tsx watch`. |
 | `npm run typecheck` | Ejecuta `tsc --noEmit` para verificar tipos. |
 | `npm run build` | Compila `src/` a `dist/` con `tsc`. |
+| `npm test` | Compila el proyecto y ejecuta las pruebas unitarias de `unit-tests/` con Jest. |
 | `npm start` | Ejecuta `dist/server.js` con Node. |
 | `npm run demo:js` | Ejecuta el ejemplo local de comparación en JavaScript. |
 
@@ -65,6 +66,6 @@ npx --yes --package newman@6.2.3 -- newman run postman/tv-hub-mini.postman_colle
 
 ## Código y grabación
 
-`src/types/` define el modelo, `src/data/` contiene los registros de ejemplo y `src/services/` opera sobre el arreglo. Las rutas llaman a los controladores para responder y validar las solicitudes. `src/app.ts` exporta la app y `src/server.ts` abre el puerto. Puedes importar la app cuando agregues Jest, usar el servidor HTTP que devuelve `app.listen()` para integrar Socket.IO y ejecutar `npm ci`, `npm run typecheck` y `npm run build` en CI/CD.
+`src/types/` define el modelo, `src/data/` contiene los registros de ejemplo y `src/services/` opera sobre el arreglo. Las rutas llaman a los controladores para responder y validar las solicitudes. `src/app.ts` exporta la app y `src/server.ts` abre el puerto. GitHub Actions ejecuta `npm ci` y `npm test` con Node.js 24 en cada push a `recording/ws-05-todos`.
 
-En la rama de WS-05, `docs/`, `examples/`, `postman/` y `tests/` se conservan como materiales locales. Si tienes esos archivos, consulta `docs/checkpoints.md` para la guía de grabación o ejecuta `npm test` para correr la suite local. El equivalente TypeScript de `examples/javascript/channels.js` está en el tag `ts-01-end`.
+En la rama de WS-05, `docs/`, `examples/`, `postman/` y `tests/` se conservan como materiales locales. Si tienes esos archivos, consulta `docs/checkpoints.md` para la guía de grabación o ejecuta `npm run test:local` para correr la suite local. El equivalente TypeScript de `examples/javascript/channels.js` está en el tag `ts-01-end`.
