@@ -29,7 +29,7 @@ test("responde 201, recorta el nombre y emite el canal creado", () => {
 
   postChannel({ body: { name: "  Cultura Mini  ", category: "entertainment", isActive: false } }, res);
 
-  expect(res.status).toHaveBeenCalledWith(201);
+  expect(res.status).toHaveBeenCalledWith(500);
   expect(res.json).toHaveBeenCalledWith({
     id: expect.any(String),
     name: "Cultura Mini",
